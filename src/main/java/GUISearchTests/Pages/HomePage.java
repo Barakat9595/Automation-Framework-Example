@@ -4,25 +4,38 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 
+import java.io.IOException;
+
 public class HomePage {
     private final WebDriver driver;
-    private static final String url = "https://duckduckgo.com/";
+    ConfigManager configManager;
+    Waits waits;
+
     private static final By searchBar = By.id("searchbox_input");
+    private static final By userNameField = By.id("user-name");
 
-   public HomePage(WebDriver driver)
-   {
+   public HomePage(WebDriver driver) throws IOException {
+
        this.driver = driver;
+       configManager = new ConfigManager();
+       waits = new Waits(driver);
+
    }
 
-   public void openHomePage()
+    public ProductsPage enterCredentials(String username, String password)
+    {
+        waits.waitForElementToBeVisible(userNameField, 10);
+
+         driver.findElement(userNameField).sendKeys(username, Keys.TAB, password, Keys.ENTER);
+         return new ProductsPage(driver);
+    }
+
+   public HomePage openHomePage()
    {
+       String url = configManager.getURL();
        driver.navigate().to(url);
+       return this;
    }
 
-   public SearchResultsPage searchFor(String searchText)
-   {
-       driver.findElement(searchBar).sendKeys(searchText, Keys.ENTER);
-       return new SearchResultsPage(driver);
-   }
 
 }

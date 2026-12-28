@@ -9,13 +9,9 @@ public class SearchTest extends SettingUpTests {
 
     @Test
     public void testSearch(){
-        homePage.openHomePage();
-        homePage.searchFor(searchData);
-        // asserting that the fourth search result contains the search term
-        searchResultsPage.scrollToFourthResult(); //search rsult page already intialized in SettingUpTests, so no need to create new object (switching on action)
-        String actualResult = searchResultsPage.getFourthSearchResultText();
-        Assert.assertEquals(actualResult, expectedResult, "result does not match" );
-        // actual result would be: TestNG Tutorial - Guru99 >> failure
+        homePage.openHomePage().enterCredentials("standard_user", "secret_sauce")
+                .addHighestTwoToCart()
+                .goToCart();
 
 
     }
