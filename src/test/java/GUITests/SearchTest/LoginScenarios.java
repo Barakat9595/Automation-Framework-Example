@@ -8,6 +8,7 @@ public class LoginScenarios extends SettingUpTests {
 
     @Test(dataProvider = "invalid-users", dataProviderClass = DataProviders.class)
     public void testLoginScenarios(String username, String password, String expectedErrorMessage) {
+        log.info("testing login ✅");
         String actualErrorMessage = homePage.openHomePage()
                 .enterInvalidCredentials(username, password)
                 .getErrorMessage();

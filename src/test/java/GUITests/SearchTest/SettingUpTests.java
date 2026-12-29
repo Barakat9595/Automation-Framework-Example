@@ -7,10 +7,11 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
-import org.apache.log4j.Logger;
 
 import java.io.IOException;
+import java.util.logging.Logger;
 
 
 public abstract class SettingUpTests {
@@ -21,10 +22,10 @@ public abstract class SettingUpTests {
     SearchResultsPage searchResultsPage;
     ConfigManager configManager;
     Logger log;
-    @BeforeMethod
+    @BeforeClass
     public void setUp() throws IOException {
         configManager = new ConfigManager();
-        log = Logger.getLogger(getClass());
+        log = Logger.getLogger(SettingUpTests.class.getName());
         String browser = configManager.getBrowser();
         if (browser.equalsIgnoreCase("chrome"))
         {
@@ -55,9 +56,8 @@ public abstract class SettingUpTests {
     }
 
     @AfterMethod
-    public void goBack()
-    {
-        driver.get(configManager.getURL());
+    public void goBack() {
+        driver.navigate().to(configManager.getURL());
     }
 
     @AfterClass

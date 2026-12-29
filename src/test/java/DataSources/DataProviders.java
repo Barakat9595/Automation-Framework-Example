@@ -11,9 +11,9 @@ public class DataProviders {
         return new Object[][]
                 {
                         {"locked_out_user","secret_sauce","Epic sadface: Sorry, this user has been locked out."},
-                        {"error_user","secret_sauce","Epic sadface: Username and password do not match any user in this service"},
+                        {"","secret_sauce","Epic sadface: Username is required"},
                         {"standard_user","not_secret_sauce","Epic sadface: Username and password do not match any user in this service"},
-                        {"aaaaaaa","secret_sauce","Username and password do not match any user in this service"}
+                        {"aaaaaaa","secret_sauce","Epic sadface: Username and password do not match any user in this service"}
                 };
     }
 }
