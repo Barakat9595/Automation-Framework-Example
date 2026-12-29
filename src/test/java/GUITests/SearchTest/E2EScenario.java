@@ -8,11 +8,11 @@ public class E2EScenario extends SettingUpTests {
     String cartExpectedHeader  = "Your Cart";
     String confirmationExpectedHeader = "thank you";
     String productsExpectedHeader = "Products";
-    String pageURL = configManager.getPageURL();
 
 
     @Test
     public void testSearch(){
+        String pageURL = configManager.getPageURL();
         String pageTitle = homePage.openHomePage().enterCredentials("standard_user", "secret_sauce").
                 getPageTitle();
         Assert.assertEquals(pageTitle, productsExpectedHeader, "Page title does not match expected value.");
