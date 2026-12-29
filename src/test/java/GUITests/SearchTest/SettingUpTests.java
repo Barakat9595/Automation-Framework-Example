@@ -1,8 +1,6 @@
 package GUITests.SearchTest;
 
-import GUISearchTests.Pages.ConfigManager;
-import GUISearchTests.Pages.HomePage;
-import GUISearchTests.Pages.SearchResultsPage;
+import GUISearchTests.Pages.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -16,6 +14,8 @@ import java.util.logging.Logger;
 public abstract class SettingUpTests {
     WebDriver driver;
     HomePage homePage;
+    ProductsPage productsPage;
+    CartPage cartPage;
     SearchResultsPage searchResultsPage;
     ConfigManager configManager;
     Logger log = Logger.getLogger(SettingUpTests.class.getName());
@@ -46,8 +46,9 @@ public abstract class SettingUpTests {
         }
         driver.manage().window().maximize();
         homePage = new HomePage(driver);
-        searchResultsPage = new SearchResultsPage(driver);
-
+        productsPage = new ProductsPage(driver);
+        cartPage = new CartPage(driver);
+        configManager = new ConfigManager();
     }
 
     @AfterMethod

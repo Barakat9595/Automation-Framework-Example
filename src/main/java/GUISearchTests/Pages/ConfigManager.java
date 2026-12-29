@@ -26,4 +26,8 @@ public class ConfigManager {
     public String getBrowser() {
         return properties.getProperty("browser");
     }
+
+    public String getPageURL() {
+        return properties.getProperty("pageURL");
+    }
 }

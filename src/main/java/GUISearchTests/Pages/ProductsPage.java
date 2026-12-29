@@ -13,7 +13,7 @@ public class ProductsPage {
     private static final By addToCartButton = By.xpath("//button[text()='Add to cart']");
     private static final By pageHeader = By.cssSelector("[data-test='title']");
     private static final By cartIcon = By.cssSelector("[data-test='shopping-cart-link']");
-    private static final By sortDropdown = By.cssSelector("[data-test='product_sort_container']");
+    private static final By sortDropdown = By.cssSelector("[data-test='product-sort-container']");
 
     public ProductsPage(WebDriver driver) {
         this.driver = driver;
@@ -21,7 +21,12 @@ public class ProductsPage {
 
     public ProductsPage addHighestTwoToCart() {
         Select sort = new Select(driver.findElement(sortDropdown));
-        sort.selectByIndex(3);
+        sort.selectByValue("hilo"); // price, high to low
+
+        List<WebElement> buttons = driver.findElements(addToCartButton);
+        buttons.get(0).click();
+        buttons.get(1).click();
+
 
         return this;
     }

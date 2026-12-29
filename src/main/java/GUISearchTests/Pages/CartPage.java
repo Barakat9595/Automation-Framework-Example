@@ -21,6 +21,7 @@ public class CartPage {
     private static final By totalPrice = By.cssSelector("[data-test='subtotal-label']");
     private static final By finishBtn = By.cssSelector("[data-test='finish']");
     private static final By confirmationHeader = By.cssSelector("[data-test='complete-header']");
+    private static final By continueButton = By.cssSelector("[data-test='continue']");
 
     public CartPage enterData()
     {
@@ -57,6 +58,12 @@ public class CartPage {
         return this;
     }
 
+    public CartPage clickContinue()
+    {
+        driver.findElement(continueButton).click();
+        return this;
+    }
+
     public CartPage clickFinish()
     {
         driver.findElement(finishBtn).click();
@@ -71,7 +78,7 @@ public class CartPage {
 
     public String getConfirmationHeader()
     {
-        return driver.findElement(confirmationHeader).getText();
+        return driver.findElement(confirmationHeader).getText().toLowerCase();
     }
 
 
