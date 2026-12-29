@@ -17,9 +17,9 @@
     </test>
 
 
-<!--    <test name="API">-->
-<!--        <classes>-->
-<!--            <class name="API.ReqResTest.ReqResAPITest"/>-->
-<!--        </classes>-->
-<!--    </test>-->
+    <test name="API">
+        <classes>
+            <class name="API.ReqResTest.BooksAPIE2E"/>
+        </classes>
+    </test>
 </suite>
