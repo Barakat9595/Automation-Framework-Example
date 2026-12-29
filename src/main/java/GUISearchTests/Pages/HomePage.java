@@ -3,11 +3,14 @@ package GUISearchTests.Pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import io.qameta.allure.Allure;
 
 import java.io.IOException;
+import java.util.logging.Logger;
 
 public class HomePage {
     private final WebDriver driver;
+    Logger log = Logger.getLogger(HomePage.class.getName());
     ConfigManager configManager;
     Waits waits;
 
@@ -20,14 +23,17 @@ public class HomePage {
        this.driver = driver;
        configManager = new ConfigManager();
        waits = new Waits(driver);
+       log.info("Initialized HomePage");
+       Allure.step("Initialized HomePage");
 
    }
 
     public ProductsPage enterCredentials(String username, String password)
     {
         waits.waitForElementToBeVisible(userNameField, 10);
-
          driver.findElement(userNameField).sendKeys(username, Keys.TAB, password, Keys.ENTER);
+         log.info("Entered valid credentials and submitted the login form");
+         Allure.step("Entered valid credentials and submitted the login form");
          return new ProductsPage(driver);
     }
 
@@ -35,6 +41,8 @@ public class HomePage {
    {
        String url = configManager.getURL();
        driver.navigate().to(url);
+       log.info("Opened the home page");
+       Allure.step("Opened the home page");
        return this;
    }
 
@@ -42,7 +50,10 @@ public class HomePage {
    {
 
         waits.waitForElementToBeVisible(errorField, 10);
-        return driver.findElement(errorField).getText();
+        String errorMessage = driver.findElement(errorField).getText();
+        log.info("Retrieved the login error message");
+        Allure.step("Retrieved the login error message: " + errorMessage);
+        return errorMessage;
    }
 
     public HomePage enterInvalidCredentials(String username, String password)
@@ -50,6 +61,8 @@ public class HomePage {
         waits.waitForElementToBeVisible(userNameField, 10);
 
         driver.findElement(userNameField).sendKeys(username, Keys.TAB, password, Keys.ENTER);
+        log.info("Entered invalid credentials and submitted the login form");
+        Allure.step("Entered invalid credentials and submitted the login form");
         return this;
     }
 

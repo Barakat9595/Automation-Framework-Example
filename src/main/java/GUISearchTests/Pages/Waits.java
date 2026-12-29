@@ -48,6 +48,11 @@ public class Waits {
         }
     }
 
+    public void waitForUrlToContain(String text, int timeoutInSeconds) {
+        new WebDriverWait(driver, Duration.ofSeconds(timeoutInSeconds))
+                .until(ExpectedConditions.urlContains(text));
+    }
+
 
 
 }

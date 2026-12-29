@@ -6,9 +6,13 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Wait;
+import io.qameta.allure.Allure;
+
+import java.util.logging.Logger;
 
 public class SearchResultsPage {
     private final WebDriver driver;
+    Logger log = Logger.getLogger(SearchResultsPage.class.getName());
     private static final By fourthSearchResult = By.xpath("(//a[@data-testid='result-title-a'])[4]/span");
     Wait<WebDriver> wait;
 
@@ -16,6 +20,8 @@ public class SearchResultsPage {
     public SearchResultsPage(WebDriver driver)
     {
         this.driver = driver;
+        log.info("Initialized SearchResultsPage");
+        Allure.step("Initialized SearchResultsPage");
     }
 
 
@@ -34,12 +40,17 @@ public class SearchResultsPage {
             ((JavascriptExecutor)driver).executeScript(script, d.findElement(fourthSearchResult));
             return true;
         });
+        log.info("Scrolled to the fourth search result");
+        Allure.step("Scrolled to the fourth search result");
 
     }
 
     public String getFourthSearchResultText()
     {
-        return driver.findElement(fourthSearchResult).getText();
+        String resultText = driver.findElement(fourthSearchResult).getText();
+        log.info("Retrieved the fourth search result text");
+        Allure.step("Retrieved the fourth search result text: " + resultText);
+        return resultText;
     }
 
 }

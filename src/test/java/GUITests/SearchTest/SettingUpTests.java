@@ -5,10 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.*;
 
 import java.io.IOException;
 import java.util.logging.Logger;
@@ -22,11 +19,20 @@ public abstract class SettingUpTests {
     SearchResultsPage searchResultsPage;
     ConfigManager configManager;
     Logger log;
+
+    @Parameters("browser")
     @BeforeClass
-    public void setUp() throws IOException {
+    public void setUp(@Optional String browserParam) throws IOException {
         configManager = new ConfigManager();
         log = Logger.getLogger(SettingUpTests.class.getName());
-        String browser = configManager.getBrowser();
+        String browser;
+        if (browserParam != null) {
+            browser = browserParam;
+        } else {
+            browser = configManager.getBrowser();
+        }
+
+
         if (browser.equalsIgnoreCase("chrome"))
         {
             log.info("Launching Chrome browser");
