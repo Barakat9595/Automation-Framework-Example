@@ -23,7 +23,7 @@ public class DataExtraction {
     }
 
     public List<HashMap<String, String>> getJsonDataByFileName(String jsonFileName) throws IOException {
-        String jsonFilePath = System.getProperty("user.dir") + "/src/test/resources/UserData/" + jsonFileName;
+        String jsonFilePath = System.getProperty("user.dir") + "/src/test/resources/RequestBodies/" + jsonFileName;
         return getJsonData(jsonFilePath);
     }
 
