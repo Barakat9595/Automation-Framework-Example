@@ -6,15 +6,18 @@ import java.util.Properties;
 
 public class ConfigManager {
     Properties properties;
-    FileInputStream file;
+    Properties endpoints;
 
     public ConfigManager() throws IOException {
-        try {
-            properties = new Properties();
-            file = new FileInputStream(System.getProperty("user.dir") + "//src//main//resources//config.properties");
-            properties.load(file);
-        } catch (Exception e) {
-            throw e;
+        properties = new Properties();
+        try (FileInputStream configFile = new FileInputStream(
+                System.getProperty("user.dir") + "//src//main//resources//config.properties")) {
+            properties.load(configFile);
+        }
+        endpoints = new Properties();
+        try (FileInputStream endpointsFile = new FileInputStream(
+                System.getProperty("user.dir") + "//src//main//resources//endpoints.properties")) {
+            endpoints.load(endpointsFile);
         }
     }
 
@@ -29,5 +32,21 @@ public class ConfigManager {
 
     public String getPageURL() {
         return properties.getProperty("pageURL");
+    }
+
+    public String getRegisterClientURL() {
+        return endpoints.getProperty("registerClientURL");
+    }
+
+    public String getSubmitOrderURL() {
+        return endpoints.getProperty("submitOrderURL");
+    }
+
+    public String getUpdateOrderURL() {
+        return endpoints.getProperty("updateOrderURL");
+    }
+
+    public String getDeleteOrderURL() {
+        return endpoints.getProperty("deleteOrderURL");
     }
 }

@@ -1,9 +1,12 @@
 package API.ReqResTest;
 
+import GUISearchTests.Pages.ConfigManager;
 import io.qameta.allure.Allure;
 import io.restassured.http.ContentType;
+import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import org.apache.commons.io.FileUtils;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.io.File;
@@ -12,53 +15,20 @@ import java.nio.charset.StandardCharsets;
 
 import static io.restassured.RestAssured.given;
 
-import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.*;
 
 public class ReqResAPITest {
 
     String RegistrationBody = getReuestBodyFilePath("RegisterClientBody.json");
     String SubmitOrderBody = getReuestBodyFilePath("SubmitOrderBody.json");
-    String token = getToken("register-client.json");
+    String UpdateOrderBody = getReuestBodyFilePath("UpdateOrderBody.json");
+    ConfigManager configManager;
 
+    @BeforeClass
+    public void setUp() throws IOException {
+        configManager = new ConfigManager();
+    }
 
-//    @Test
-//    public void testAPICall()
-//    {
-//
-//        given().
-//                header("x-api-key", "reqres-free-v1")
-//
-//            .when()
-//                .get("https://reqres.in/api/users/2")
-//            .then()
-//                .assertThat()
-//                    .statusCode(200)
-//                    .body("data.first_name", equalTo("Janet"));
-//
-//    }
-//
-//
-//    // another format for the previous test using Response class
-//    @Test
-//    public void testAPICallWithResponse()
-//    {
-//        Response response =
-//            given().
-//                header("x-api-key", "reqres-free-v1")
-//            .when()
-//                .get("https://reqres.in/api/users/2");
-//
-//
-//        System.out.println("Status Code: " + response.statusCode());
-//        System.out.println("Response Body: " + response.body().asString());
-//        response.
-//                then().
-//                assertThat().
-//                statusCode(200).
-//                body("data.first_name", equalTo("Janet"));
-//
-//    }
 
     @Test
     public void testRegisterClient() throws IOException {
@@ -69,7 +39,7 @@ public class ReqResAPITest {
                         .contentType(ContentType.JSON)
                         .body(body)
                         .when()
-                        .post("https://simple-books-api.click/api-clients/");
+                        .post(configManager.getRegisterClientURL());
 
         saveResponse(response, "register-client");
         response.then()
@@ -87,7 +57,8 @@ public class ReqResAPITest {
     )
     public void submitOrder() throws IOException {
         File body = new File(SubmitOrderBody);
-        System.out.println("Submitting order with toke: " + token);
+        String token = getToken();
+        System.out.println("Submitting order with token: " + token);
 
         Response response =
                 given()
@@ -95,15 +66,58 @@ public class ReqResAPITest {
                         .contentType(ContentType.JSON)
                         .body(body)
                         .when()
-                        .post("https://simple-books-api.click/orders");
+                        .post(configManager.getSubmitOrderURL());
         saveResponse(response, "submit-order");
         response.then()
                 .assertThat()
-                .statusCode(200)
-                .body("$", hasKey("bookId"));
+                .statusCode(201)
+                .body("$", hasKey("created"));
         System.out.println("Status Code: " + response.statusCode());
         System.out.println("Response Body: " + response.body().asString());
 
+    }
+
+    @Test(dependsOnMethods = {"submitOrder"})
+    public void updateOrder() throws IOException {
+        File body = new File(UpdateOrderBody);
+        String orderId = getOrderId();
+
+        Response response =
+                given()
+                        .header("Authorization", "Bearer " + getToken())
+                        .contentType(ContentType.JSON)
+                        .pathParam("orderId", orderId)
+                        .body(body)
+                        .when()
+                        .patch(configManager.getUpdateOrderURL());
+
+        saveResponse(response, "update-order");
+        response.then()
+                .assertThat()
+                .statusCode(204)
+                .body("orderId", equalTo(orderId))
+                .body("customerName", equalTo("new USER"));
+        System.out.println("Status Code: " + response.statusCode());
+        System.out.println("Response Body: " + response.body().asString());
+    }
+
+    @Test(dependsOnMethods = {"updateOrder"})
+    public void deleteOrder() throws IOException {
+        String orderId = getOrderId();
+
+        Response response =
+                given()
+                        .header("Authorization", "Bearer " + getToken())
+                        .pathParam("orderId", orderId)
+                        .when()
+                        .delete(configManager.getDeleteOrderURL());
+
+        saveResponse(response, "delete-order");
+        response.then()
+                .assertThat()
+                .statusCode(204);
+        System.out.println("Status Code: " + response.statusCode());
+        Allure.step("Status Code: " + response.statusCode());
     }
 
 
@@ -124,9 +138,15 @@ public class ReqResAPITest {
         FileUtils.writeStringToFile(file, response.asPrettyString(), StandardCharsets.UTF_8);
     }
 
-    public String getToken(String jsonFileName) {
-        String jsonFilePath = System.getProperty("user.dir") + "/src/target/responses/" + jsonFileName;
-        return jsonFilePath;
+    public String getToken() {
+        String token = JsonPath.from(new File("target/responses/register-client.json"))
+                .getString("accessToken");
+        return token;
+    }
+
+    public String getOrderId() {
+        return JsonPath.from(new File("target/responses/submit-order.json"))
+                .getString("bookId");
     }
 
 }
